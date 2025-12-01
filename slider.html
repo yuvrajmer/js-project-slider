@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slider</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        *{
+            box-sizing: border-box;
+            margin: 0px;
+            padding: 0px;
+        }
+
+        .heading{
+            text-align: center;
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+            height: 50px;
+            margin-top: 10px;
+        }
+
+        .section{
+            margin: 0px 5px;
+            height: 300px;
+            border: 2px solid black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .image{
+            height: 250px;
+            width: 400px;
+            filter: blur(0.5px);
+        }
+
+        .btn{
+            height: 25px;
+            width: 25px;
+            border-radius: 30px;
+            border: 1px solid rgba(0, 0, 0, 0.408);
+        }
+
+        .btn:hover{  
+            background-color: rgba(132, 139, 146, 0.456);
+        }
+    </style>
+
+</head>
+
+<body>
+    <h1 class="heading">Slider</h1>
+
+    <section class="section">
+
+    <button class="btn" id="pre"><i class="fa-solid fa-angle-left"></i></button>
+
+    <img class="image" id="image" src="" alt="">
+    
+    <button class="btn" id="next"><i class="fa-solid fa-angle-right"></i></button>
+    </section>
+
+
+    <script>
+
+        let image = document.getElementById("image")
+        let pre = document.getElementById("pre")
+        let next = document.getElementById("next")
+
+        let count = 0
+
+        let arr = ["https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSC8gmHNHxOHUZrVH3kFyqjcPp1X7HmX1thvQ&s", "https://static.vecteezy.com/system/resources/thumbnails/049/855/347/small/nature-background-high-resolution-wallpaper-for-a-serene-and-stunning-view-photo.jpg", "https://cdn.pixabay.com/photo/2023/07/01/18/21/water-8100724_1280.jpg"]
+
+        function show(count){
+            image.src = arr[count]
+        }
+
+        next.addEventListener("click", function(){
+            count++
+            if(count == arr.length){
+                count = 0
+            }
+            show(count)
+        })
+
+        pre.addEventListener("click", function(){
+            if(count == 0){
+                count = arr.length
+            }
+            count--
+            show(count)
+        })
+
+        window.addEventListener("load", () => {
+            show(count);
+        });
+
+
+    </script>
+</body>
+
+</html>
